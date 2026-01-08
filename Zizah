@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Akuntansi UMKM Mikro</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+padding: 20px;
+}
+h1 {
+text-align: center;
+}
+.container {
+background: white;
+padding: 20px;
+max-width: 800px;
+margin: auto;
+border-radius: 8px;
+}
+input, select, button {
+padding: 8px;
+margin: 5px 0;
+width: 100%;
+}
+table {
+width: 100%;
+border-collapse: collapse;
+margin-top: 20px;
+}
+table, th, td {
+border: 1px solid #ccc;
+}
+th, td {
+padding: 8px;
+text-align: center;
+}
+.summary {
+margin-top: 20px;
+font-weight: bold;
+}
+button {
+background: #28a745;
+color: white;
+border: none;
+cursor: pointer;
+}
+button:hover {
+background: #218838;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Akuntansi UMKM Mikro</h1>
+
+<h3>Input Transaksi</h3>
+<label>Tanggal</label>
+<input type="date" id="tanggal">
+
+<label>Keterangan</label>
+<input type="text" id="keterangan" placeholder="Contoh: Penjualan / Beli bahan">
+
+<label>Jenis Transaksi</label>
+<select id="jenis">
+<option value="masuk">Pemasukan</option>
+<option value="keluar">Pengeluaran</option>
+</select>
+
+<label>Jumlah (Rp)</label>
+<input type="number" id="jumlah">
+
+<button onclick="tambahTransaksi()">Tambah Transaksi</button>
+
+<table>
+<thead>
+<tr>
+<th>Tanggal</th>
+<th>Keterangan</th>
+<th>Pemasukan</th>
+<th>Pengeluaran</th>
+</tr>
+</thead>
+<tbody id="tabelTransaksi"></tbody>
+</table>
+
+<div class="summary">
+<p>Total Pemasukan: Rp <span id="totalMasuk">0</span></p>
+<p>Total Pengeluaran: Rp <span id="totalKeluar">0</span></p>
+<p>Saldo Akhir: Rp <span id="saldo">0</span></p>
+</div>
+</div>
+
+<script>
+let totalMasuk = 0;
+let totalKeluar = 0;
+
+function tambahTransaksi() {
+const tanggal = document.getElementById("tanggal").value;
+const keterangan = document.getElementById("keterangan").value;
+const jenis = document.getElementById("jenis").value;
+const jumlah = parseInt(document.getElementById("jumlah").value);
+
+if (!tanggal || !keterangan || !jumlah) {
+alert("Mohon lengkapi data!");
+return;
+}
+
+const tabel = document.getElementById("tabelTransaksi");
+const row = tabel.insertRow();
+
+row.insertCell(0).innerText = tanggal;
+row.insertCell(1).innerText = keterangan;
+
+if (jenis === "masuk") {
+row.insertCell(2).innerText = jumlah;
+row.insertCell(3).innerText = "-";
+totalMasuk += jumlah;
+} else {
+row.insertCell(2).innerText = "-";
+row.insertCell(3).innerText = jumlah;
+totalKeluar += jumlah;
+}
+
+document.getElementById("totalMasuk").innerText = totalMasuk;
+document.getElementById("totalKeluar").innerText = totalKeluar;
+document.getElementById("saldo").innerText = totalMasuk - totalKeluar;
+
+// reset form
+document.getElementById("tanggal").value = "";
+document.getElementById("keterangan").value = "";
+document.getElementById("jumlah").value = "";
+}
+</script>
+
+</body>
+</html>
